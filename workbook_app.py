@@ -14,8 +14,8 @@ import daguan
 ROOT = Path(__file__).resolve().parent
 
 
-@st.cache_resource
-def workbook():
+@st.cache_resource(show_spinner="正在整理高数和线代原题，首次加载需要一点时间…")
+def question_data() -> str:
     rows = []
     for filename, digest in (("calculus.pdf", daguan.CALC), ("algebra.pdf", daguan.LINEAR)):
         path = ROOT / filename
@@ -34,10 +34,18 @@ def workbook():
                 rows.append([key, tag, stem, clips[0][0], images])
     if len(rows) != 4276:
         raise ValueError("题数异常")
-    data = json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c")
-    return (ROOT / "workbook.html").read_text(encoding="utf8").replace("__BANK__", data)
+    return json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c")
+
+def workbook() -> str:
+    html = (ROOT / "workbook.html").read_text(encoding="utf8")
+    for marker, filename in (("__STUDY__", "study.js"), ("__APP__", "app.js")):
+        html = html.replace(marker, (ROOT / filename).read_text(encoding="utf8"))
+    return html.replace("__BANK__", question_data())
 
 
 if __name__ == "__main__":
     st.set_page_config(page_title="考研数学 · 练习册", layout="wide")
-    st.components.v1.html(workbook(), height=1050, scrolling=True)
+    if hasattr(st, "iframe"):
+        st.iframe(workbook(), height="content")
+    else:  # Existing installations on Streamlit 1.49.
+        st.components.v1.html(workbook(), height=1000, scrolling=True)

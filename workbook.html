@@ -1,135 +1,93 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>考研数学 · 练习册</title>
 <style>
-body{background:#f2f5f7;color:#17364a;font:16px/1.6 system-ui;margin:auto;max-width:850px;padding:20px}
-header,nav,footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-h1{font-size:24px;margin:0 auto 0 0}button,input,select{font:inherit;border:1px solid #becbd4;background:white;border-radius:9px;padding:9px 14px;color:inherit}
-button{cursor:pointer}button:hover{border-color:#007566}button.active,#correct{background:#006b5d;color:white}#wrong{color:#ae3d29}
-main{background:white;border-radius:16px;padding:18px;box-shadow:0 4px 18px #14334b0b}
-img{display:block;max-width:100%;margin:auto}#meta,small{color:#536b7d}#message{color:#99462c}
-#actions button{flex:1;min-width:80px}#query{min-width:0;flex:1}footer{font-size:14px}
+*{box-sizing:border-box}
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d2332;--sub:#616b7b;--line:#e8ebf1;--well:#f4f6fa;--accent:#1762d4;--soft:#eaf3ff;--green:#108462;--red:#c34341;--shadow:0 2px 6px #203c6406,0 0 0 1px #182f5507}
+:root.dark{color-scheme:dark;--bg:#16171b;--card:#212226;--ink:#f2f4fb;--sub:#b1b8c6;--line:#33353d;--well:#2b2d33;--accent:#74b8ff;--soft:#203550;--green:#60d7b4;--red:#ff918c;--shadow:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit;padding:9px 13px;background:var(--well);border-radius:10px;border:1px solid transparent;min-width:0;max-width:100%}
+button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,filter .15s;text-align:left}
+button:hover{background:var(--soft);color:var(--accent)}button:active{filter:brightness(.93)}:focus-visible{outline:3px solid #4693ff;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}button.primary{color:white;background:#176be5;font-weight:600}button.primary:hover{background:#115ac5}
+.ghost{color:var(--sub);padding:5px 7px;background:none}.blue{color:var(--accent);background:var(--soft)}
+svg{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
+h1,h2,h3,p{margin:0}h1{font-size:24px;line-height:1.28;letter-spacing:-.6px}h2{font-size:17px}h3{font-size:15px}
+small,.muted{color:var(--sub);font-size:13px}strong{font-weight:600}.big{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.flex,.between,.label{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.flex,.between{flex-wrap:wrap}.label{gap:7px;font-weight:600}
+.grow{flex:1;min-width:0}.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shell{display:grid;grid-template-columns:202px minmax(0,1fr);gap:clamp(18px,3vw,46px);max-width:1550px;margin:auto;padding:10px 12px 20px}
+aside,.card,dialog{background:var(--card);border-radius:17px;box-shadow:var(--shadow)}
+aside{padding:14px 10px;display:flex;flex-direction:column;min-height:685px;align-self:start;gap:14px}
+.brand{font-size:17px;font-weight:700;padding:3px 6px;gap:10px}
+.logo,.tile{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;font:italic 700 22px Georgia;color:white;background:linear-gradient(145deg,#38bdf8,#2563eb 76%)}
+nav{display:grid;gap:4px}nav button,.profile{justify-content:flex-start;background:none;padding:10px 12px;gap:12px}
+nav button.active{background:var(--soft);color:var(--accent);font-weight:600}nav small{margin-left:auto}
+.sep{border-top:1px solid var(--line);margin:7px 5px}
+.profile{width:100%;margin-top:auto;border-top:1px solid var(--line);border-radius:0;padding:16px 6px 6px;gap:9px}
+.profile .tile{font:600 14px system-ui}.profile small{display:block;font-size:12px}
+main{width:100%;max-width:1180px;min-width:0;margin:0 auto;padding:10px 0}
+header{margin-bottom:18px;min-height:40px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{padding:21px;min-width:0;position:relative;overflow:hidden}.full{grid-column:1/-1}
+.hero,.review{min-height:238px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px}
+.hero{background:linear-gradient(114deg,var(--card) 17%,var(--soft))}
+.hero h2{font-size:23px;margin-bottom:5px}.hero>*:not(canvas){position:relative}.hero .copy{max-width:67%;overflow-wrap:anywhere}
+canvas{position:absolute;width:58%;height:90%;right:-6%;bottom:0;pointer-events:none}
+.wide{width:100%}.review .row{padding:7px 0}.review .row:first-child{border:0}
+.center{text-align:center}.empty{padding:36px 10px;text-align:center;color:var(--sub)}
+.stats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:15px}.stat{display:grid;gap:16px}
+.bar{display:flex;background:var(--well);height:8px;overflow:hidden;border-radius:9px}.ok{color:var(--green)}.bad{color:var(--red)}
+.bar i:first-child{background:var(--green)}.bar i:last-child{background:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border-radius:0;border-top:1px solid var(--line);padding:14px 0}
+.row:hover{background:var(--well)}.row .bar{width:23%}.row small{flex-shrink:0}.section{margin-bottom:14px}
+.tile{color:var(--accent);background:var(--soft)}.tile.purple{background:#8965ec20;color:#976bf0}
+.tag{background:var(--well);padding:3px 9px;border-radius:7px;font-size:12px}.badge{color:var(--accent);background:var(--soft)}
+.tag,small{font-variant-numeric:tabular-nums}.search{display:flex;align-items:center;gap:9px;padding:5px 6px 5px 14px;background:var(--card);border-radius:13px;box-shadow:var(--shadow);margin-bottom:16px}
+.search input{flex:1;background:none;padding-left:4px}.filters{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 17px}.filters select{flex:1;max-width:260px;min-width:120px}
+.title-icon{display:inline-flex;gap:10px;align-items:center}
+.stack{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.paper{background:white;border-radius:12px;padding:16px;overflow:auto;display:block;width:100%;cursor:zoom-in}
+.paper img{display:block;margin:auto;max-width:100%}.paper.zoom img{max-width:none}.paper.zoom{cursor:zoom-out}
+.actions{display:flex;gap:12px}.actions button{flex:1;padding:12px 6px;font-weight:600}
+textarea{width:100%;resize:vertical;min-height:110px;margin:12px 0}dialog{border:none;width:min(440px,93%);color:var(--ink);padding:22px}
+dialog::backdrop{background:#0e1a355c;backdrop-filter:blur(4px)}
+#alert{color:var(--red);margin:0 0 12px;overflow-wrap:anywhere}#alert:empty{display:none}
+#alert:not(:empty){padding:12px;background:var(--card);border-radius:12px}
+details summary{cursor:pointer;font-weight:600;padding:4px 0}details[open] summary{margin-bottom:12px}
+[hidden]{display:none!important}
+@media(min-width:901px){.compact{grid-template-columns:66px minmax(0,1fr)}.compact aside .text,.compact aside small,.compact .profile svg,.compact .logo{display:none}.compact aside button,.compact .brand{justify-content:center}}
+@media(max-width:900px){
+.shell{display:block;padding:6px}aside{min-height:0;padding:10px;display:grid;grid-template-columns:1fr auto;gap:8px}
+nav{display:flex;grid-area:2/1/3/3;overflow:auto;gap:3px}nav button{white-space:nowrap;gap:5px;padding:9px}nav small,.sep,#fold,.profile small,.profile svg{display:none}
+.profile{margin:0;padding:2px 5px;border:0;max-width:160px}.profile .tile{width:27px;height:27px}main{padding-top:18px}
+.stats{grid-template-columns:1fr 1fr}.stats>:first-child{grid-column:1/-1}
+}
+@media(max-width:700px){
+.grid{grid-template-columns:minmax(0,1fr)}.grid,.stats,.stack{gap:11px}.card{padding:16px}.hero,.review{min-height:190px;gap:16px}
+h1{font-size:21px}.hero h2{font-size:20px}.hero .copy{max-width:73%}header{margin-bottom:10px}.row{gap:7px}.row .bar{display:none}
+nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{justify-content:center;padding:8px 0;font-size:13px}nav svg{width:15px}
+.paper{padding:8px 2px}.big{font-size:27px}.actions{gap:6px}.actions button{font-size:13px}.brand{font-size:15px}.stat{gap:9px}
+}
 </style>
-<header><h1>考研数学 · 练习册</h1><select id="user" aria-label="本地档案"></select><button id="create">新建档案</button></header>
-<small>仅保存在当前浏览器。换设备前请导出记录，清理网站数据会清除本地进度。</small>
-<nav><button id="feed">为你推荐</button><button id="review">错题重练</button><input id="query" placeholder="搜知识点、题号或题干"><button id="search">搜题</button></nav>
-<p id="message" role="status"></p>
-<main><div id="meta"></div><div id="question"></div>
-<nav id="actions"><button id="wrong">做错了</button><button id="skip">跳过</button><button id="correct">做对了</button></nav></main>
-<footer><button id="backup">导出记录</button><button id="restore">导入为新档案</button><input type="file" id="file" accept=".json" hidden></footer>
+</head>
+<body>
+<div class="shell" id="shell">
+<aside>
+<div class="brand between"><span class="label"><span class="logo">∑</span><span class="text">考研数学</span></span><button class="ghost" id="fold" aria-label="切换侧栏"></button></div>
+<nav id="menu" aria-label="主导航"></nav>
+<button id="profile" class="profile" aria-label="管理本地档案"></button>
+</aside>
+<main><header class="between"><div id="heading" class="flex"></div><div class="flex" id="tools"></div></header>
+<p id="alert" role="alert"></p><div id="view"></div></main>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<input type="file" id="file" accept=".json" hidden>
 <script id="data" type="application/json">__BANK__</script>
-<script>
-"use strict";
-const byId=id=>document.getElementById(id);
-const bank=JSON.parse(byId("data").textContent);
-const questions=new Map(bank.map(q=>[q[0],q]));
-const prefix="math-workbook-v1:";
-let name="", log=[], current=null, mode="feed", query="";
-function save(label, entries){
-  try{localStorage.setItem(prefix+label,JSON.stringify(entries));return true}
-  catch{byId("message").textContent="浏览器无法保存记录，请检查存储权限和剩余空间。";return false}
-}
-function select(label){
-  name=label;
-  log=JSON.parse(localStorage.getItem(prefix+name)||"[]");
-  const names=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));
-  byId("user").replaceChildren(...names.map(n=>new Option(n,n)));
-  byId("user").value=name;
-  byId("query").value="";
-  choose("feed");
-}
-function add(entries){
-  const label=prompt("输入新档案名称（仅限本机）")?.trim();
-  if(!label)return;
-  if(label.length>32||localStorage.getItem(prefix+label)!==null){alert("名称过长或已存在");return}
-  if(save(label,entries))select(label);
-}
-function choose(next){
-  mode=next;
-  query=mode==="search"?byId("query").value.trim().toLowerCase():"";
-  const seen=new Map(), last=new Map(), stats=new Map();
-  for(let i=log.length-1;i>=0;i--){
-    const [key,result]=log[i], tag=questions.get(key)[1], age=log.length-i-1;
-    if(!seen.has(key))seen.set(key,age);
-    if(result==="跳过")continue;
-    if(!last.has(key))last.set(key,result);
-    if(age<100){
-      const stat=stats.get(tag)||[0,0];
-      stat[0]++;if(result==="错")stat[1]++;
-      stats.set(tag,stat);
-    }
-  }
-  let best=-Infinity;
-  current=null;
-  for(const q of bank){
-    const [key,tag,stem]=q;
-    if(mode==="review"&&last.get(key)!=="错")continue;
-    if(mode==="search"&&(!query||!stem.toLowerCase().includes(query)))continue;
-    const [total,errors]=stats.get(tag)||[0,0];
-    const age=seen.get(key)??99;
-    const score=Math.min(age,3)*10+3*(errors+1)/(total+2)+(last.get(key)==="错"?.35:0)
-      -(seen.has(key)?.5:0)+(log.length%5===4&&!seen.has(key)?50:0);
-    if(score>best){best=score;current=q}
-  }
-  const count=[...last.values()].filter(v=>v==="错").length;
-  byId("review").textContent="错题重练 · "+count;
-  for(const id of ["feed","review","search"])byId(id).classList.toggle("active",id===mode);
-  byId("message").textContent="";
-  byId("actions").hidden=!current;
-  byId("actions").style.display=current?"flex":"none";
-  byId("question").replaceChildren();
-  byId("meta").textContent=current?current[1]+" · PDF 第 "+current[3]+" 页":mode==="review"?"暂无待复习错题":"请输入更短的关键词或题号";
-  if(current)for(const data of current[4]){
-    const img=new Image();img.alt="原题";img.src="data:image/webp;base64,"+data;byId("question").append(img);
-  }
-}
-async function record(result){
-  if(!current)return;
-  const label=name, key=current[0];
-  const append=()=>{
-    const history=JSON.parse(localStorage.getItem(prefix+label)||"[]");
-    history.push([key,result]);
-    if(save(label,history)&&label===name){log=history;choose(mode)}
-  };
-  if(navigator.locks)await navigator.locks.request(prefix+label,append);
-  else append();
-}
-window.addEventListener("storage",event=>{
-  if(event.key===prefix+name&&event.newValue){
-    log=JSON.parse(event.newValue);
-    choose(mode);
-  }
-});
-byId("user").onchange=e=>select(e.target.value);
-byId("create").onclick=()=>add([]);
-for(const id of ["feed","review","search"])byId(id).onclick=()=>choose(id);
-byId("query").onkeydown=e=>{if(e.key==="Enter")choose("search")};
-byId("wrong").onclick=()=>record("错");
-byId("skip").onclick=()=>record("跳过");
-byId("correct").onclick=()=>record("对");
-byId("backup").onclick=()=>{
-  const link=document.createElement("a");
-  link.download="数学练习记录.json";
-  link.href=URL.createObjectURL(new Blob([JSON.stringify(log)],{type:"application/json"}));
-  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-};
-byId("restore").onclick=()=>byId("file").click();
-byId("file").onchange=async e=>{
-  const file=e.target.files[0];e.target.value="";
-  if(!file)return;
-  try{
-    if(file.size>5000000)throw Error();
-    const rows=JSON.parse(await file.text());
-    if(!Array.isArray(rows)||!rows.every(r=>Array.isArray(r)&&r.length===2&&questions.has(r[0])&&["对","错","跳过"].includes(r[1])))throw Error();
-    add(rows);
-  }catch{alert("记录文件格式不正确或题库版本不同")}
-};
-try{
-  const first=Object.keys(localStorage).find(k=>k.startsWith(prefix));
-  if(first)select(first.slice(prefix.length));
-  else if(save("我的练习",[]))select("我的练习");
-}catch{byId("message").textContent="请允许浏览器保存本地数据后重新打开。"}
-</script>
+<script>__STUDY__</script>
+<script>__APP__</script>
+</body>
 </html>
