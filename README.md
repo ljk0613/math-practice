@@ -26,17 +26,29 @@
 题库来自澄潇宇数学大观的排版优化版高数题册和线代题册。高数 3,320 题，线代 956 题。
 
 - `daguan.py` 根据题号、字体和版面坐标识别题目，处理双栏、跨页及矩阵题。
-- `workbook_app.py` 校验两份 PDF 的文件摘要，生成原题图和检索数据。
+- `workbook_app.py` 从本地或缓存读取两份 PDF，生成原题图和检索数据。
+- `workbook_assets.py` 在找不到题册 PDF 时，从 GitHub Release（标签 `workbook-v1`）下载 `calculus.pdf` 和 `algebra.pdf`，并用 `daguan.py` 中记录的 SHA-256 校验；校验失败会删除文件并报错。两本 PDF 不再提交到 git。
 - `workbook.html` 和 `app.js` 提供浏览器界面，用 localStorage 保存学习记录。
 - `study.js` 处理章节索引、搜索、推荐和备份校验。安装 Node.js 后可选运行 `node --test study.test.js` 检查核心逻辑。
+- `tests/` 下的 `test_workbook_assets.py` 覆盖题册下载与校验；`test_workbook_e2e.py` 用 Playwright 驱动真实页面（注入合成题库，无需 PDF）验证建档、答题、错题复习、续练、收藏笔记、搜索筛选、备份导入、主题与倒计时。
 
 ## 本地运行
 
-在项目根目录执行以下命令。首次打开时需要生成题图。
+在项目根目录执行以下命令。首次打开会自动下载约 9 MB 的两本题册并生成题图，需要一点时间；之后的运行直接读缓存。
 
 ```bash
 python -m pip install -r requirements.txt
 python -m streamlit run workbook_app.py
 ```
 
-在 Streamlit Community Cloud 部署时，选择 `workbook_app.py` 作为入口。应用无需模型密钥或云数据库。
+- 想提前下载题册可运行 `python workbook_assets.py`，两个 PDF 会保存到缓存目录（默认 `~/.cache/math-workbook`，可用环境变量 `MATH_WORKBOOK_CACHE` 指定，`MATH_WORKBOOK_ASSET_BASE` 可替换下载地址）。如果项目根目录已有校验通过的 PDF，会直接使用。
+- 浏览器端到端测试（可选）：
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+python -m unittest discover -s tests -p "test_workbook_e2e.py" -v
+python -m unittest discover -s tests -p "test_workbook_assets.py" -v
+```
+
+在 Streamlit Community Cloud 部署时，选择 `workbook_app.py` 作为入口。应用无需模型密钥或云数据库；首次冷启动会从 Release 下载并校验题册。

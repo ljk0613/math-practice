@@ -10,17 +10,16 @@ import streamlit as st
 from PIL import Image
 
 import daguan
+from workbook_assets import ensure_asset
 
 ROOT = Path(__file__).resolve().parent
 
 
-@st.cache_resource(show_spinner="正在整理高数和线代原题，首次加载需要一点时间…")
+@st.cache_resource(show_spinner="正在下载并整理高数和线代原题，首次运行需要一点时间…")
 def question_data() -> str:
     rows = []
     for filename, digest in (("calculus.pdf", daguan.CALC), ("algebra.pdf", daguan.LINEAR)):
-        path = ROOT / filename
-        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-            raise ValueError("题册版本不匹配")
+        path = ensure_asset(filename, digest)
         with pymupdf.open(path) as doc:
             for number, (tag, clips, stem) in enumerate(daguan.extract(doc, digest == daguan.LINEAR), 1):
                 key = hashlib.sha256(f"{digest}:{number}".encode()).hexdigest()
